@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>50.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Container File Uploader Component</masterLabel>
+    <description>Choose files to upload for various document types</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <objects>
+                <object>ACFS_Container__c</object>
+            </objects>
+        </targetConfig>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="recordId" label="Record Id" type="String" role="inputOnly"/>
+            <property name="documentType" label="Document Type" type="String" role="inputOnly"/>
+            <property name="navigateToNext" label="Navigate To Next scree?" type="Boolean" role="inputOnly"/>
+            <property name="fileSaved" label="fileSaved" type="Boolean"/>
+            <property name="saveImmediately" label="saveImmediately" type="Boolean"/>
+             
+            <property name="isRequired" label="Required" type="Boolean"/>
+             
+            <property name="errorMessageWhenRequired" label="Error Message When Required" type="String" role="inputOnly"/>
+            <!--TODO Decide on the missing role --></targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

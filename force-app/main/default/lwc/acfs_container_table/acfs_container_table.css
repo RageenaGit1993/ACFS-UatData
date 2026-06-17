@@ -1,0 +1,17 @@
+.paste-area{
+    min-height: 20%;
+    max-height: 20%;
+    border: var(--lwc-borderWidthThin, 1px) solid blue;
+    background:  #FFFFFF;
+    padding: 1em;
+    border-radius: 0.5em;
+}
+.tabulator{
+    font-size: inherit !important;
+}
+.tabulator-row.tabulator-selected{
+    background-color: rgba(238, 110, 115, 0.3) !important;
+}
+.tabulator-row.tabulator-selected:hover{
+    background-color: rgba(238, 110, 115, 0.3) !important;
+}

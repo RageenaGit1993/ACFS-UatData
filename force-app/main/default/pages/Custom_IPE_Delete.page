@@ -1,0 +1,22 @@
+<!-- <apex:page standardController="Integration_Paperless_Error__c" recordSetVar="pErrors">
+  <h1>Congratulations</h1>
+  This is your new Page
+ End Default Content REMOVE THIS
+</apex:page> -->
+
+<apex:page standardController="Integration_Paperless_Error__c" recordSetVar="pErrors" 
+        extensions="Delete_IPE_Records_Controller" lightningStylesheets="true"
+        standardstylesheets="false" showHeader="false">
+    
+    <apex:param name="ObjName" value="Integration_Paperless_Error__c" assignTo="{!ObjName}"/>
+    <apex:form >
+        <apex:pageBlock >
+            <apex:pageMessages />
+            <div id="lightning" />
+            <apex:pageBlockButtons location="bottom">
+                <apex:commandButton value="Cancel" action="{!cancel}" />
+               <apex:commandButton disabled="{!if(validList != true, true, false)}" value="Delete" action="{!delete_now}" />
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

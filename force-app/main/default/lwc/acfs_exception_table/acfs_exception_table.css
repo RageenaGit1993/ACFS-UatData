@@ -1,0 +1,14 @@
+.HIGH {
+    background-color: rgb(241, 165, 165);
+}
+.MEDIUM {
+    background-color: rgb(240, 207, 163);
+}
+.LOW {
+    background-color: rgb(167, 180, 194);
+}
+
+.table-row-heading {
+    width:150px; 
+    background-color: rgb(202, 200, 200);
+}

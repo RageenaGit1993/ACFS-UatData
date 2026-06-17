@@ -1,0 +1,31 @@
+.THIS {
+}
+.THIS .green { 
+   background-image: url("/img/samples/flag_green.gif");
+    background-repeat: no-repeat;
+     text-indent: -9999px; 
+    background-position: center;
+}
+.THIS .red {
+   background-image: url("/img/samples/flag_red.gif");
+    background-repeat: no-repeat;
+     text-indent: -9999px; 
+      background-position: center;
+}
+
+.THIS .yellow {
+   background-image: url("/img/samples/flag_yellow.gif");
+    background-repeat: no-repeat;
+     text-indent: -9999px; 
+      background-position: center;
+}
+
+.THIS .yellow .slds-button{
+    display:none;
+}
+.THIS .red .slds-button{
+    display:none;
+}
+.THIS .green .slds-button{
+    display:none;
+}

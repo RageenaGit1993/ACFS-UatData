@@ -1,0 +1,21 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global"
+                controller="ACFS_TruckTileController" >  
+    
+	<aura:attribute name="containerId" type="String" default="" access="public"/>
+    <aura:attribute name="setIntervalId" type="Integer"/>
+    <aura:attribute name="markers" type="Object[]"/>  
+    <aura:attribute name="center" type="Object" />
+    <aura:attribute name="zoomLevel" type="Integer" />
+    <aura:attribute name="markersTitle" type="String" />
+    <aura:attribute name="showFooter" type="Boolean" />
+    
+    <aura:handler name="init" value="{! this }" action="{! c.doInit }"/>  
+    <aura:handler event="aura:locationChange" action="{!c.handleDestroy}"/>
+    <div class="slds-page-header slds-page-header_object-home">
+        <!-- the map component -->
+        <lightning:map 
+            mapMarkers="{! v.markers }"
+            markersTitle="{!v.markersTitle}"
+            listView='hidden'/>
+        </div>    
+</aura:component>

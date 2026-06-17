@@ -1,0 +1,150 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,lightning:availableForFlowScreens,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" controller="ACFS_LightningDataTableController">
+    <aura:attribute name="mydata" type="Object"/>
+    <aura:attribute name="mycolumns" type="List"/>
+    
+    <aura:attribute name="objectInfo" type="string" default="ACFS_Container__c"/>
+    <aura:attribute name="fieldSetName" type="string" default=""/>   
+    <aura:attribute name="whereClause" type="string" default=""/> 
+    <aura:attribute name="displaySendForPlanning" type="boolean" default="false"/>
+    <aura:attribute name="displayRequestDelivery" type="boolean" default="false"/>
+    <aura:attribute name="displayScheduleCollection" type="boolean" default="false"/>
+    <aura:attribute name="displayWarehouseCollection" type="boolean" default="false"/>
+    <aura:attribute name="displayCancel" type="boolean" default="false"/>
+    
+    <aura:attribute name="pageNumber" type="Integer" default="1" />
+    <aura:attribute name="pageSize" type="Integer" default="200" />
+    <aura:attribute name="isLastPage" type="Boolean" default="false" />
+    <aura:attribute name="totalPages" type="Integer"/>
+    <aura:attribute name="totalRecords" type="Integer"  />
+    
+    <aura:attribute name="selectedRows" type="Object"/>
+    <aura:attribute name="defaultRows" type="List" default="[]" description="reset selected rows" />    
+     <aura:attribute name="draftValues" type="Object" default="[]"/>
+    <aura:attribute name="hasRecords" type="Boolean" default="false" />
+    
+    <aura:attribute name="modalMessage" type="string" default=""/>   
+    <aura:attribute name="modalAction" type="string" default=""/>   
+    <aura:attribute name="isModalOpen" type="boolean" default="false"/>
+
+    <aura:attribute name="htmlMessage" type="string" default=""/> 
+    <aura:attribute name="displayErrorScreen" type="boolean" default="false"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:handler event="force:refreshView" action="{!c.doInit}" />
+
+    <lightning:tabset selectedTabId="success">
+        <lightning:tab label="Containers" id="success">
+    
+    <lightning:spinner aura:id="mySpinner" alternativeText="Loading" size="medium" style="margin-top: 47px;margin-bottom: 47px;" class="slds-hide" />
+    <lightning:overlayLibrary aura:id="overlayLib"/>
+    
+    
+    
+    
+    <lightning:layout multipleRows="true" horizontalAlign="center">
+        <aura:if isTrue="{!v.totalPages>=1}">
+            <lightning:layoutItem padding="around-small" size="12">    
+                <div class="slds-float_right">
+                    <aura:if isTrue="{!v.displaySendForPlanning}"> 
+                        <lightning:button variant="brand" label="Send For Planning" title="Send For Planning" 
+                                          class="slds-m-top_large slds-align_absolute-right" onclick="{! c.sendForPlanning }" />
+                    </aura:if>
+                    <!-- <aura:if isTrue="{!v.displayRequestDelivery}">
+                        <lightning:button variant="brand" label="Request Delivery" title="Request Delivery" 
+                                          class="slds-m-top_large slds-align_absolute-right" onclick="{! c.requestDelivery }" />
+                    </aura:if>
+ 					<aura:if isTrue="{!v.displayScheduleCollection}">
+                        <lightning:button variant="brand" label="Schedule Collection" title="Schedule Collection" 
+                                          class="slds-m-top_large slds-align_absolute-right" onclick="{! c.scheduleCollection }" />
+                    </aura:if> -->
+                    <aura:if isTrue="{!v.displayWarehouseCollection}">
+                       <lightning:button variant="brand" label="Request for unpack" title="Request for unpack" 
+                                         class="slds-m-top_large slds-align_absolute-right" onclick="{! c.warehouseCollection }" />
+                   </aura:if> 
+ 					<aura:if isTrue="{!v.displayCancel}">
+                        <lightning:button variant="brand" label="Cancel" title="Cancel" 
+                                          class="slds-m-top_large slds-align_absolute-right" onclick="{! c.cancelDelivery }" />
+                    </aura:if>                     
+                </div>     
+            </lightning:layoutItem>
+        </aura:if>     
+        
+        <lightning:layoutItem padding="around-small" size="12">
+            <lightning:datatable keyField="Id" data="{! v.mydata}"
+                                 columns="{! v.mycolumns}"
+                                 onrowselection="{! c.updateSelectedRows }"
+                                 selectedRows="{!v.defaultRows}" 
+                                 draftValues="{! v.draftValues }"
+                                 onsave="{! c.handleSaveContainers }"
+                                 />
+        </lightning:layoutItem>
+        <aura:if isTrue="{!v.totalPages>1}">
+            <lightning:layoutItem padding="around-small" flexibility="auto">
+                <lightning:button label="First" iconName="utility:chevronleft" iconPosition="left"
+                                  onclick="{!c.onFirst}" disabled="{! v.pageNumber==1}"/>
+                <lightning:button label="Prev" iconName="utility:chevronleft" iconPosition="left"
+                                  onclick="{!c.onPrev}" disabled="{! v.pageNumber == 1}"/>
+                <span class="slds-p-horizontal_small">
+                    Page {!v.pageNumber} | Showing records from {!((v.pageNumber-1)*v.pageSize)+1} to {!if(v.totalPages==v.pageNumber, v.totalRecords, (((v.pageNumber-1)*v.pageSize)+v.pageSize))}
+                </span>
+                <lightning:button label="Next" iconName="utility:chevronright" iconPosition="right" 
+                                  disabled="{! v.isLastPage}" onclick="{!c.onNext}"/>
+                <lightning:button label="Last" iconName="utility:chevronright" iconPosition="right" 
+                                  disabled="{!v.isLastPage}" onclick="{!c.onLast}"/>
+            </lightning:layoutItem>
+            
+        </aura:if>
+        
+         <aura:if isTrue="{!v.totalRecords == 0}">
+            <div class="slds-p-left_x-small slds-p-vertical_xx-small slds-border_bottom">
+                No records found to display!
+            </div>
+        </aura:if>
+        
+    </lightning:layout>   
+    
+    <!--Use aura:if tag to display/hide popup based on isModalOpen value-->  
+    <aura:if isTrue="{!v.isModalOpen}">
+        
+        <!-- Modal/Popup Box starts here-->
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- Modal/Popup Box Header Starts here-->
+                <header class="slds-modal__header">
+                    <lightning:buttonIcon iconName="utility:close"
+                                          onclick="{! c.closeModel }"
+                                          alternativeText="close"
+                                          variant="bare-inverse"
+                                          class="slds-modal__close"/>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Confirmation</h2>
+                </header>
+                <!--Modal/Popup Box Body Starts here-->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <p><b>{!v.modalMessage}
+                        </b>
+                    </p>
+                </div>
+                <!--Modal/Popup Box Footer Starts here-->
+                <footer class="slds-modal__footer">
+                    <lightning:button variant="neutral"
+                                      label="Cancel"
+                                      title="Cancel"
+                                      onclick="{! c.closeModel }"/>
+                    <lightning:button variant="brand"
+                                      label="OK"
+                                      title="OK"
+                                      onclick="{!c.submitDetails}"/>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+</lightning:tab>
+    <aura:if isTrue="{!v.displayErrorScreen}">
+        <lightning:tab label="Errors" id="errors">
+            <aura:unescapedHtml value="{!v.htmlMessage}" />
+        </lightning:tab>
+    </aura:if>
+
+</lightning:tabset>   
+</aura:component>

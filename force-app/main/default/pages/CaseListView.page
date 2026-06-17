@@ -1,0 +1,9 @@
+<apex:page standardController="Case" recordSetVar="Cs" extensions="ACFS_ListViewController" lightningStylesheets="True">
+    
+   <!--This is how we call the Flow with a input paramater. Here CasesSelectedRecs is the input variable of the Flow-->
+   
+   <flow:interview name="CaseListView" finishLocation="{!URLFOR($Action.Case.Tab,$ObjectType.Case)}">
+        <apex:param name="CasesSelectedRecs" value="{!selectedCases}" />
+    </flow:interview>
+    
+</apex:page>

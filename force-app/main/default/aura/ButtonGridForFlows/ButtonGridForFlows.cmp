@@ -1,0 +1,96 @@
+<aura:component implements="flexipage:availableForAllPageTypes,forceCommunity:availableForAllPageTypes,force:hasRecordId" access="global" >    
+
+    <aura:attribute name="isModalOpen" type="boolean" default="false"/>     
+
+    <aura:attribute name="buttonName1" type="String" />
+    <aura:attribute name="flowId1" type="String"/>
+    <aura:attribute name="parameters1" type="String" />
+
+    <aura:attribute name="buttonName2" type="String" />
+    <aura:attribute name="flowId2" type="String"/>
+    <aura:attribute name="parameters2" type="String" />
+
+    <aura:attribute name="buttonName3" type="String" />
+    <aura:attribute name="flowId3" type="String"/>
+    <aura:attribute name="parameters3" type="String" />
+
+    <aura:attribute name="buttonName4" type="String" />
+    <aura:attribute name="flowId4" type="String"/>
+    <aura:attribute name="parameters4" type="String" />
+
+    <aura:attribute name="buttonName5" type="String" />
+    <aura:attribute name="flowId5" type="String"/>
+    <aura:attribute name="parameters5" type="String" />
+    
+    <div class="slds-clearfix slds-card" >
+        
+        <ul class="slds-button-group-row slds-float_right slds-border_top">
+            <li class="slds-button-group-item">
+                <aura:if isTrue="{!not(empty(v.buttonName1))}">
+                    <lightning:button aura:id="1"
+                                      variant="brand" 
+                                      label="{!v.buttonName1}" 
+                                      onclick="{! c.openModel }" />
+            </aura:if>
+            </li>
+            <li class="slds-button-group-item">
+                <aura:if isTrue="{!not(empty(v.buttonName2))}">
+                    <lightning:button aura:id="2"
+                                      variant="brand" 
+                                      label="{!v.buttonName2}" 
+                                      onclick="{! c.openModel }" />
+            </aura:if>
+            </li>
+            <li class="slds-button-group-item">
+                <aura:if isTrue="{!not(empty(v.buttonName3))}">
+                    <lightning:button aura:id="3"
+                                      variant="brand" 
+                                      label="{!v.buttonName3}" 
+                                      onclick="{! c.openModel }" />
+            </aura:if>
+            </li>
+            <li class="slds-button-group-item">
+                <aura:if isTrue="{!not(empty(v.buttonName4))}">
+                    <lightning:button aura:id="4"
+                                      variant="brand" 
+                                      label="{!v.buttonName4}" 
+                                      onclick="{! c.openModel }" />
+            </aura:if>
+            </li>
+            <li class="slds-button-group-item">
+                <aura:if isTrue="{!not(empty(v.buttonName5))}">
+                    <lightning:button aura:id="5"
+                                      variant="brand" 
+                                      label="{!v.buttonName5}" 
+                                      onclick="{! c.openModel }" />
+            </aura:if>
+            </li>
+          </ul>       
+        
+          <lightning:overlayLibrary aura:id="overlayLib"/>
+        <!--Use aura:if tag to display/hide popup based on isModalOpen value-->  
+        <aura:if isTrue="{!v.isModalOpen}">
+             
+            <!-- Modal/Popup Box starts here-->
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!-- Modal/Popup Box Header Starts here-->
+                    <header class="slds-modal__header">
+                        <lightning:buttonIcon iconName="utility:close"
+                                              onclick="{! c.closeModel }"
+                                              alternativeText="close"
+                                              variant="bare-inverse"
+                                              class="slds-modal__close"/>                        
+                    </header>
+                   
+                        <!--Modal/Popup Box Body Starts here-->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <lightning:flow aura:id="flowRenderer" onstatuschange="{!c.handleStatusChange}"/>
+                    </div>
+                    
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </aura:if>
+    </div>
+</aura:component>

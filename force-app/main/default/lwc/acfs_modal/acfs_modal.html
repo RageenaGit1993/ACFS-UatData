@@ -1,0 +1,47 @@
+<!--
+  @description       : 
+  @author            : TQDev
+  @group             : 
+  @last modified on  : 12-16-2020
+  @last modified by  : TQDev
+  Modifications Log 
+  Ver   Date         Author   Modification
+  1.0   11-26-2020   TQDev   Initial Version
+-->
+<template>
+    <!-- hidden this part temporary-->
+    <div class="slds-backdrop slds-backdrop_open">
+      <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+        aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+          <header class="slds-modal__header">
+            <lightning-button-icon class="slds-modal__close" title="Close" icon-name="utility:close" variant="bare"
+              icon-class="slds-m-around_medium" onclick={handleDialogClose}></lightning-button-icon>
+  
+            <template if:true={hasHeaderString}>
+              <h2 class="slds-text-heading_medium slds-hyphenate header-string">
+                {header}
+              </h2>
+            </template>
+            <template if:false={hasHeaderString}>
+              <h2 class="slds-text-heading_medium slds-hyphenate header-slot">
+                <slot name="header"></slot>
+              </h2>
+            </template>
+  
+            <p class="slds-var-m-top_x-small modal-hidden">
+              <slot name="tagline" onslotchange={handeSlotTaglineChange}></slot>
+            </p>
+          </header>
+          <div class="slds-modal__content slds-var-p-around_medium" id="modal-content-id-1">
+            <slot></slot>
+          </div>
+  
+          <footer class="slds-modal__footer slds-modal__footer slds-var-p-around_x-large modal-hidden">
+            <slot name="footer" onslotchange={handleSlotFooterChange}></slot>
+          </footer>
+        </div>
+      </section>
+    </div>
+  
+  </template>

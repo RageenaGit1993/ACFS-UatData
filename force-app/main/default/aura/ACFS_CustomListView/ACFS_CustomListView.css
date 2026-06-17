@@ -1,0 +1,8 @@
+.THIS .customCls{
+    width: 50%;
+    position: relative;
+    top: 52px;
+    background-color: grey;
+    height: 51px;
+    z-index: 1;
+}

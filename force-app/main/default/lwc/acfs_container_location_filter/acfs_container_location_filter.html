@@ -1,0 +1,89 @@
+<!--
+  @description       : 
+  @author            : TQDev
+  @group             : 
+  @last modified on  : 12-07-2020
+  @last modified by  : TQDev
+  Modifications Log 
+  Ver   Date         Author   Modification
+  1.0   11-26-2020   TQDev   Initial Version
+-->
+<template>
+    <lightning-card>
+        <lightning-spinner 
+            alternative-text="Loading..." 
+            size="large" 
+            if:true={isLoading}>
+        </lightning-spinner>
+        <h3 slot="title">
+            <lightning-icon icon-name="utility:map" size="medium"></lightning-icon>
+            Select Location
+        </h3>
+        <div slot="footer" class="slds-align_absolute-center">
+            <lightning-button 
+            variant="brand" 
+            label="Next" 
+            title="Next"
+            class="slds-var-p-around_medium"
+            disabled={nextButtonDisabled}
+            onclick={handleNext}>
+            </lightning-button>
+        </div>
+        
+        <lightning-layout multiple-rows	horizontal-align="spread">
+            <lightning-layout-item size="6" padding="around-small" >
+                <lightning-radio-group name="states"
+                          label="Select State"
+                          options={stateOptions}
+                          value={selectedState}
+                          type="button"
+                          onchange={handleChange}>
+                </lightning-radio-group>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" padding="around-small">
+                <lightning-combobox
+                name="location"
+                label="Delivery Location"
+                value={selectedLocation}
+                placeholder="Select Location"
+                options={locationOptions}
+                onchange={handleChange}
+                disabled={locationDisabled}
+                required
+                ></lightning-combobox>
+            </lightning-layout-item>
+        </lightning-layout>
+
+        <lightning-layout multiple-rows	horizontal-align="spread">
+            <lightning-layout-item size="4" padding="around-small" >
+                <lightning-input name="deliveryDate"
+                    type="date"
+                    label="Delivery Date"
+                    value={selectedDeliveryDate}
+                    disabled={dateDisabled}
+                    onchange={handleChange}
+                    min={minDate}
+                    max={maxDate}>
+                </lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="4" padding="around-small" >
+                <lightning-radio-group name="timeSlot"
+                    label="Select TimeSlot"
+                    options={timeSlotOptions}
+                    value={selectedTimeSlot}
+                    type="button"
+                    onchange={handleChange}>
+                </lightning-radio-group>
+            </lightning-layout-item>
+            <lightning-layout-item size="4" padding="around-small" >
+                <lightning-radio-group name="requestType"
+                    label="Request Type"
+                    options={requestTypeOptions}
+                    value={selectedRequestType}
+                    type="button"
+                    onchange={handleChange}>
+                </lightning-radio-group>
+            </lightning-layout-item>
+        </lightning-layout>
+    </lightning-card>
+</template>

@@ -1,0 +1,83 @@
+<template> 
+    <div class="slds-card border-mod">
+        <template if:false ={booleanRecordSaved}>       
+            <template for:each={vasList} for:item="v" for:index="index">
+                <div class="slds-card__body" key={v.key} id={v.key}>
+                        
+                    <div class="slds-grid">  
+                        <div class="slds-col slds-grid slds-small-size_11-of-12 
+                            slds-medium-size_11-of-12 slds-large-size_11-of-12" >
+
+                            <div class="slds-col margin-horizontal">
+                                <lightning-combobox name="chargeCode" label="Charge Code" 
+                                value={v.description}
+                                 data-index={index} 
+                                options={TypeOptions} 
+                                onchange={handleChange} required="true"> 
+                                </lightning-combobox> 
+                           </div>
+                           <div class="slds-col margin-horizontal">         
+                            <lightning-input type="text"  placeholder="" 
+                                name="description" data-index={index} value={v.description} 
+                                label="Description" disabled="true">
+                            </lightning-input>
+                        </div>
+                            <div class="slds-col margin-horizontal">         
+                                <lightning-input type="text"  placeholder="Remarks" 
+                                    name="remarks" data-index={index} value={v.remarks} 
+                                    label="Remarks" onchange={handleChange} required="true">
+                                </lightning-input>
+                            </div>
+                            <!--<div class="slds-col margin-horizontal">
+                                <lightning-input type="email"  placeholder="Email Address"
+                                    name="email" data-index={index} value={v.email} 
+                                    label="Email" onchange={handleChange} required>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col margin-horizontal">   
+                                <lightning-input type="tel"  placeholder="Phone Number" 
+                                    name="phone" data-index={index} value={v.phone} 
+                                    label="Phone" onchange={handleChange} required>
+                                </lightning-input>
+                            </div>   -->
+                        </div>
+
+                        <div class="slds-col slds-grid slds-small-size_1-of-12 
+                            slds-medium-size_1-of-12 slds-large-size_1-of-12 action-btn "> 
+                            <lightning-button-icon icon-name="utility:delete" size="medium" 
+                                class="btnDelete" variant="border-filled" 
+                                data-index={index} alternative-text="Delete"     
+                                onclick={deleteRow}>
+                            </lightning-button-icon>
+                        </div>   
+                    </div>  
+
+                </div>
+            </template>
+
+            <!-- Add Row Button -->
+            <lightning-button variant="neutral" label="Add Row"  
+                onclick={addRow} class="margin-left"> 
+            </lightning-button>
+
+            <!-- Save Button -->
+            <footer class="slds-modal__footer margin-top">             
+                <lightning-button  variant="brand" name="save" 
+                    label="Save" onclick={handleSave} >
+                </lightning-button>
+            </footer>
+        </template>
+        <template if:true={booleanRecordSaved}>
+            <div class="slds-m-top_medium slds-m-bottom_x-large">
+                <h2 class="slds-text-heading_medium slds-m-bottom_medium slds-align_absolute-center" style="color:green;">
+                    Records added Successfully !!
+                </h2>
+                <footer class="slds-modal__footer margin-top">             
+                    <lightning-button  variant="brand"
+                        label="Add More" onclick={addMore} >
+                    </lightning-button>
+                </footer>
+            </div>
+        </template> 
+    </div>             
+</template>

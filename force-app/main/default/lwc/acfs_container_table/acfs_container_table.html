@@ -1,0 +1,170 @@
+<!--
+  @description       : 
+  @author            : TQDev
+  @group             : 
+  @last modified on  : 12-16-2020
+  @last modified by  : TQDev
+  Modifications Log 
+  Ver   Date         Author   Modification
+  1.0   11-23-2020   TQDev   Initial Version
+-->
+<template>
+  
+  <lightning-card variant="narrow">
+    <lightning-spinner 
+        alternative-text="Loading..." 
+        size="large" 
+        if:true={isLoading}>
+    </lightning-spinner>
+    <h3 slot="title">
+      Schedule Container<br/>
+      Date: {deliveryDate}<br/>
+      Location: {filterData.selectedLocationName} <br/>
+      <span if:false={isSelectedTimeSlotHourly}> TimeSlot: {filterData.selectedTimeSlot}</span>
+    </h3>
+
+    <div slot="actions">
+      <lightning-button 
+        variant="base" 
+        label="Back" 
+        title="Back"
+        class="slds-var-p-around_medium"
+        onclick={handleBack}>
+      </lightning-button>
+
+      <lightning-button  
+        name="showFields" 
+        variant="base" 
+        label="Fields to display"  
+        onclick={handleFieldsModal}>
+      </lightning-button>
+      
+      <lightning-button 
+        variant="success" 
+        label="Save" 
+        title="Submit"
+        disabled={disableSave}
+        class="slds-var-p-around_medium"
+        onclick={handleSubmit}>
+      </lightning-button>
+    </div>
+    
+
+    <div if:true={showPasteArea}> 
+      Paste the container numbers in the below box<br/>
+      <p if:true={showPasteArea} 
+        class="paste-area" 
+        lwc:dom="manual" 
+        contenteditable="true" 
+        onpaste={handlePaste}>
+      </p>
+      <p if:true={missingContainers.length}
+        class="">
+        Missing containers: {missingContainers}
+      </p>
+    </div>
+
+    <p if:true={showFileUpload}> 
+      <a href={templateData} target="_blank">Download Template</a>
+      <c-acfs_container_scheduler_fileupload onfileparse={handleFileParse}></c-acfs_container_scheduler_fileupload>
+      <a href={missingContainersFromFileData} if:true={missingContainersFromFile.length}>Missing Containers</a>
+    </p>
+    <!-- <lightning-layout>
+      <lightning-layout-item alignment-bump="right" padding="around-small" size="2">
+        <lightning-combobox
+        name="timeSlot"
+        label="Select TimeSlot"
+        value={selectedTimeSlot}
+        options={timeSlotOptions}
+        onchange={handleChange}>
+      </lightning-combobox>
+      </lightning-layout-item>
+    </lightning-layout> -->
+
+    <div lwc:dom="manual" class="datatable"></div>
+  
+    <template if:true={showSaveModal}>
+      <c-acfs_modal header="Confirm" >
+        are you sure?
+        <div slot="footer">
+          <lightning-layout pull-to-boundary="medium" horizontal-align="center" multiple-rows>
+
+            <lightning-layout-item size="2">
+          <lightning-button 
+          variant="destructive" 
+          label="Cancel" 
+          title="Cancel"
+          class="slds-var-p-around_x-large"
+          onclick={handleCancel}>
+          </lightning-button>
+          </lightning-layout-item>
+          <lightning-layout-item size="2">
+          <lightning-button 
+          variant="success" 
+          label="OK" 
+          title="OK"
+          class="slds-var-p-around_x-large"
+          onclick={handleConfirm}>
+          </lightning-button>
+        </lightning-layout-item>
+        </lightning-layout>
+        </div>
+      </c-acfs_modal>
+    </template>
+
+    <template if:true={showFieldsModal}>
+      
+      <c-acfs_modal header="Columns to Display" >
+        <lightning-dual-listbox 
+            name="fieldsToDisplay"
+            label="Columns to Display"
+            variant="label-hidden"
+            source-label="Available"
+            selected-label="Selected"
+            required-options={requiredFields}
+            options={fieldsList}
+            max=15
+            min=2
+            value={selectedFields}
+            onchange={handleChange}>
+        </lightning-dual-listbox>
+        <div slot="footer">
+          <lightning-layout pull-to-boundary="medium" horizontal-align="center" multiple-rows>
+
+            <lightning-layout-item size="2">
+              <lightning-button 
+              name="hideFields"
+              variant="destructive" 
+              label="Cancel" 
+              title="Cancel"
+              class="slds-var-p-around_x-large"
+              onclick={handleFieldsModal}>
+              </lightning-button>
+            </lightning-layout-item>
+
+            <lightning-layout-item size="8">
+              <lightning-button 
+              name="clearFields"
+              variant="brand-outline" 
+              label="Clear" 
+              onclick={handleFieldsModal}>
+              </lightning-button>
+    
+            </lightning-layout-item>
+            <lightning-layout-item size="2">
+              <lightning-button 
+              name="applyFields"
+              variant="success" 
+              label="Apply" 
+              title="Apply"
+              class="slds-var-p-around_x-large"
+              onclick={handleFieldsModal}>
+              </lightning-button>
+            </lightning-layout-item>
+          </lightning-layout>
+        </div>
+      </c-acfs_modal>
+    </template>
+
+  </lightning-card>
+</template>

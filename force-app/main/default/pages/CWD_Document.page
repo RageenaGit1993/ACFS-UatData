@@ -1,0 +1,110 @@
+<apex:page renderAs="pdf" Controller="Dummy_PdfGenerator">
+
+  <!--<h1>Dummy Object Data</h1>
+  <p><b>Name :</b> {!con.Name}</p>  
+  <p><b>Container Size :</b> {!con.Container_Size__c}</p>  
+  <p><b>Weight :</b> {!con.Weight__c}</p> -->
+  
+ <!-- ####### HEY, I AM THE SOURCE EDITOR! #########-->
+<h1 style="color: #5e9ca0; text-align: center;"><span style="color: #3366ff;">Container Weight Declaration (CWD)</span></h1>
+<h2 style="color: #2e6c80;">&nbsp;</h2>
+<table class="editorDemoTable" style="height: 349px; width: 705px;">
+<thead>
+<tr style="height: 18px;">
+<td style="height: 18px; width: 266.5px;">Container Number :</td>
+<td style="height: 18px; width: 422.5px;"><br />
+<table style="height: 100%; width: 100%; border-collapse: collapse; border-style: solid;" border="1">
+<tbody>
+<tr>
+<td style="width: 100%;">{!con.Name}</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</thead>
+<tbody>
+<tr style="height: 22px;">
+<td style="height: 22px; width: 266.5px;">Australian Exporter/Packer or Australian Consignee:<br /><span style="color: #0000ff;">
+<span style="color: #3366ff; font-size: 10px;">(Responsible Entity in Australia making declaration)</span></span></td>
+<td style="height: 22px; width: 422.5px;">
+<table style="height: 100%; width: 100%; border-collapse: collapse; border-style: solid;" border="1">
+<tbody>
+<tr>
+<td style="width: 100%;">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr style="height: 22px;">
+<td style="height: 22px; width: 266.5px;">Container Size</td>
+<td style="height: 22px; width: 422.5px;"><span style="color: #008000;"><span style="font-size: 13px;">Size</span></span></td>
+</tr>
+<tr style="height: 22px;">
+<td style="height: 147px; width: 266.5px;">Weight</td>
+<td style="height: 147px; width: 422.5px;">
+<table style="border-collapse: collapse; width: 100%;" border="1">
+<tbody>
+<tr>
+<td style="width: 33.3333%;">Container Tare Weight</td>
+<td style="width: 33.3333%;">Cargo &amp; Packaging Weight</td>
+<td style="width: 33.3333%;">Container &amp; Cargo Gross Weight</td>
+</tr>
+<tr>
+<td style="width: 33.3333%; text-align: right;">kg</td>
+<td style="width: 33.3333%; text-align: right;">kg</td>
+<td style="width: 33.3333%; text-align: right;">kg</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr style="height: 54px;">
+<td style="width: 266.5px; height: 54px;">Indicate if uneven load Distribution<br /><span style="color: #3366ff; font-size: 10px;">(Mark X for Centre of Mass)</span></td>
+<td style="width: 422.5px; height: 54px;">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+<table style="width: 100%; border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="width: 100%;">
+<p>Responsible Entity<br />Full Name &amp; Signature of Person Making Declaration:</p>
+</td>
+</tr>
+<tr>
+<td style="width: 100%;">
+<table style="width: 100%; border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="width: 25%;">Full Name:</td>
+<td style="width: 25%;">&nbsp;</td>
+<td style="width: 15%;">Signature:</td>
+<td style="width: 35%;"><apex:image value="{!$Resource.CWD_Signature}" width="150" height="100"/></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td style="width: 100%;">Date:&nbsp; {!DAY(TODAY())}/{!MONTH(TODAY())}/{!YEAR(TODAY())}</td>
+</tr>
+</tbody>
+</table>
+<p style="text-align: center;"><strong>Notes:</strong></p>
+<ol>
+<li>The &ldquo;Responsible entity&rdquo; is responsible for providing an accurate Container Weight Declaration (CWD).</li>
+<li>This is usually the person in Australia who engages the road carrier or offers the container for transport by road in</li>
+<li>Separating the weight of the container and its contents ensures there is no confusion as to whether the declared weight is a net weight or a gross weight. This enables the person who is relying on the CWD to determine its likely accuracy.</li>
+<li>The contents of the CWD must be readily available to an authorized officer or police officer who seeks to ascertain its contents, there and then in the presence of the container (whether by examining documents located on or in the vehicle or by obtaining the information by radio or mobile or other means).</li>
+<li>Information contained in the Container Weight Declaration is provided to ACFS PORT LOGISTICS Pty Ltd by the responsible entity. ACFS PORT LOGISTICS Pty Ltd accepts no liability for any losses arising from any inaccuracy of information provided to ACFS PORT LOGISITCS by the responsible entity.<br />
+<p style="text-align: center;"><strong>The Container Weight Declaration (CWD) is a statutory requirement for all container movements and should be sent no later than the day prior to the scheduled movement.</strong></p>
+</li>
+</ol>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p style="text-align: center;"><strong>RECCoR-004</strong></p>
+<p><strong>&nbsp;</strong></p>
+
+</apex:page>

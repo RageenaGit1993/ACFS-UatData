@@ -1,0 +1,12 @@
+<design:component>
+    <design:attribute name="objectInfo" label="Object API Name" />
+    <design:attribute name="fieldSetName" label="Field Set Name" />
+    <design:attribute name="whereClause" label="Where Clause" />    
+    <design:attribute name="displaySendForPlanning" label="Display Send For Planning" />    
+    <design:attribute name="displayRequestDelivery" label="Display Request Deivery" />
+    <design:attribute name="displayScheduleCollection" label="Display Schedule Collection" />
+    <design:attribute name="displayWarehouseCollection" label="Display Warehouse Collection" />
+    <design:attribute name="displayCancel" label="Display Cancel Button" />
+    <design:attribute name="displayErrorScreen" label="Display Error Screen" />
+    <design:attribute name="htmlMessage" label="HTML to display" />    
+</design:component>

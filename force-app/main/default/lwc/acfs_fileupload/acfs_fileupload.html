@@ -1,0 +1,35 @@
+<!--
+  @description       : 
+  @author            : TQDev
+  @group             : 
+  @last modified on  : 02-04-2021
+  @last modified by  : TQDev
+  Modifications Log 
+  Ver   Date         Author   Modification
+  1.0   02-04-2021   TQDev   Initial Version
+-->
+<template>
+    <lightning-card title="Upload File">
+      <div>
+          <lightning-input 
+            label="" 
+            accept={acceptedFormats} 
+            multiple 
+            name="file uploader" 
+            onchange={handleFilesChange} 
+            type="file">
+          </lightning-input>
+      </div>
+      <br/>
+      <lightning-datatable
+          if:true={filesUploaded.length}
+          key-field="_findex"
+          data={filesUploaded}
+          columns={filecolumns}
+          hide-checkbox-column
+          show-row-number-column
+          hide-table-header
+          onrowaction={handleRowAction}>
+      </lightning-datatable>
+    </lightning-card>
+</template>

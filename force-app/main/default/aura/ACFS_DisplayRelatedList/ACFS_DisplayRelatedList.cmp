@@ -1,0 +1,170 @@
+<aura:component implements="flexipage:availableForAllPageTypes,lightning:availableForFlowScreens,forceCommunity:availableForAllPageTypes,force:hasRecordId" controller="ACFS_DisplayRelatedListController">
+    <aura:attribute name="mydata" type="Object"/>
+    <aura:attribute name="mycolumns" type="List"/>
+    
+    <aura:attribute name="objectInfo" type="string" default="ACFS_Container__c"/>
+    <aura:attribute name="fieldSetName" type="string" default=""/>   
+    <aura:attribute name="whereClause" type="string" default=""/> 
+    <aura:attribute name="parentFieldName" type="String"/>
+    
+    <aura:attribute name="displayPlanning" type="boolean" default="false"/>
+    <aura:attribute name="displayCancel" type="boolean" default="false"/>
+    <aura:attribute name="displayDownload" type="boolean" default="false"/>
+    
+    
+    <aura:attribute name="pageNumber" type="Integer" default="1" />
+    <aura:attribute name="pageSize" type="Integer" default="20" />
+    <aura:attribute name="isLastPage" type="Boolean" default="false" />
+    <aura:attribute name="totalPages" type="Integer"/>
+    <aura:attribute name="totalRecords" type="Integer"  />
+    
+    <aura:attribute name="selectedRows" type="Object"/>
+    <aura:attribute name="defaultRows" type="List" default="[]" description="reset selected rows" />    
+     <aura:attribute name="draftValues" type="Object" default="[]"/>
+    <aura:attribute name="hasRecords" type="Boolean" default="false" />
+    
+    <aura:attribute name="modalMessage" type="string" default=""/>   
+    <aura:attribute name="modalAction" type="string" default=""/>   
+    <aura:attribute name="isModalOpen" type="boolean" default="false"/>
+    <aura:attribute name="displayInputValues" type="boolean" default="false"/>
+    
+    <aura:attribute name="sortedBy" type="String" default="Name"/>
+    <aura:attribute name="sortedDirection" type="string" default="asc" />
+    
+    <aura:attribute name="fileName" type="String" default="new file.csv"/>
+    
+    <aura:attribute name="htmlMessage" type="string" default=""/> 
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:handler event="force:refreshView" action="{!c.doInit}" />
+ 
+   <lightning:tabset selectedTabId="success">
+   <lightning:tab label="Successes" id="success">
+       
+    <lightning:spinner aura:id="mySpinner" alternativeText="Loading" 
+                       size="medium" style="margin-top: 47px;margin-bottom: 47px;" 
+                       class="slds-hide"/>
+    
+    <lightning:overlayLibrary aura:id="overlayLib"/>
+    
+    
+    
+    
+    <lightning:layout multipleRows="true" horizontalAlign="center">
+        <aura:if isTrue="{!v.totalPages>=1}">
+            <lightning:layoutItem padding="around-small" size="12">    
+                <div class="slds-float_right">
+                    <aura:if isTrue="{!v.displayPlanning}"> 
+                        <lightning:button variant="brand" label="Tag For Planning" title="Tag For Planning" 
+                                          class="slds-m-top_large slds-align_absolute-right" onclick="{! c.sendForPlanning }" />
+                    </aura:if>
+ 					<aura:if isTrue="{!v.displayCancel}">
+                        <lightning:button variant="brand" label="Cancel Planning" title="Cancel Planning" 
+                                          class="slds-m-top_large slds-align_absolute-right" onclick="{! c.cancelPlanning }" />
+                    </aura:if> 
+    				<aura:if isTrue="{!v.displayDownload}">
+                    	<lightning:buttonIcon iconName="utility:download" 
+                                          onclick="{!c.downloadCsv}" 
+                                          alternativeText="Export Data" />  
+                    </aura:if> 
+                </div>     
+            </lightning:layoutItem>
+        </aura:if>     
+        
+        <lightning:layoutItem padding="around-small" size="12">
+           <lightning:datatable keyField="Id" data="{! v.mydata}"
+                                 columns="{! v.mycolumns}"
+                                 onrowselection="{! c.updateSelectedRows }"
+                                 selectedRows="{!v.defaultRows}" 
+                                 draftValues="{! v.draftValues }"
+                                 onsave="{! c.handleSaveContainers }"
+                                 onsort="{!c.sortColumn}"
+                                 sortedBy="{!v.sortedBy}"
+                                 sortedDirection="{!v.sortedDirection}"
+                                 /> 
+          <!--lightning:datatable data="{! v.mydata }"
+                         columns="{! v.mycolumns }"
+                         keyField="Id"
+                         hideCheckboxColumn="false"/-->
+        </lightning:layoutItem>
+        <aura:if isTrue="{!v.totalPages>1}">
+            <lightning:layoutItem padding="around-small" flexibility="auto">
+                <lightning:button label="First" iconName="utility:chevronleft" iconPosition="left"
+                                  onclick="{!c.onFirst}" disabled="{! v.pageNumber==1}"/>
+                <lightning:button label="Prev" iconName="utility:chevronleft" iconPosition="left"
+                                  onclick="{!c.onPrev}" disabled="{! v.pageNumber == 1}"/>
+                <span class="slds-p-horizontal_small">
+                    Page {!v.pageNumber} | Showing records from {!((v.pageNumber-1)*v.pageSize)+1} to {!if(v.totalPages==v.pageNumber, v.totalRecords, (((v.pageNumber-1)*v.pageSize)+v.pageSize))}
+                </span>
+                <lightning:button label="Next" iconName="utility:chevronright" iconPosition="right" 
+                                  disabled="{! v.isLastPage}" onclick="{!c.onNext}"/>
+                <lightning:button label="Last" iconName="utility:chevronright" iconPosition="right" 
+                                  disabled="{!v.isLastPage}" onclick="{!c.onLast}"/>
+            </lightning:layoutItem>
+            
+        </aura:if>
+        
+         <aura:if isTrue="{!v.totalRecords == 0}">
+            <div class="slds-p-left_x-small slds-p-vertical_xx-small slds-border_bottom">
+                No records found to display!
+            </div>
+        </aura:if>
+        
+    </lightning:layout>   
+    
+    <!--Use aura:if tag to display/hide popup based on isModalOpen value-->  
+    <aura:if isTrue="{!v.isModalOpen}">
+        
+        <!-- Modal/Popup Box starts here-->
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- Modal/Popup Box Header Starts here-->
+                <header class="slds-modal__header">
+                    <lightning:buttonIcon iconName="utility:close"
+                                          onclick="{! c.closeModel }"
+                                          alternativeText="close"
+                                          variant="bare-inverse"
+                                          class="slds-modal__close"/>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Confirmation</h2>
+                </header>
+                <!--Modal/Popup Box Body Starts here-->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <p><b>{!v.modalMessage}
+                        </b>
+                    <aura:if isTrue="{!v.displayInputValues}"> 
+                        <lightning:select aura:id="select" name="select" label="Select Booking Option">
+                            <option value="">choose one...</option>
+                            <option value="Planning – Slots">Planning Slots</option>
+                            <option value="Planning – Stack Run">Planning Stack Runs</option>
+                        </lightning:select>
+						<ui:inputDate label="Please Enter Wharf Required Date" displayDatePicker="true" aura:id="wharfreqdate" format="DD-MM-YYYY"/>
+                        <!--lightning:input type="date" aura:id="wharfreqdate" label="Please Enter Wharf Required Date" /-->
+                        <lightning:input aura:id="planningreference" label="Please Enter Planning Reference" />
+                    </aura:if>
+                    </p>
+                </div>
+                    <div class="row">
+     
+        
+    </div>
+                <!--Modal/Popup Box Footer Starts here-->
+                <footer class="slds-modal__footer">
+                    <lightning:button variant="neutral"
+                                      label="Cancel"
+                                      title="Cancel"
+                                      onclick="{! c.closeModel }"/>
+                    <lightning:button variant="brand"
+                                      label="OK"
+                                      title="OK"
+                                      onclick="{!c.submitDetails}"/>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+   </lightning:tab>
+           <lightning:tab label="Errors" id="errors">
+              <aura:unescapedHtml value="{!v.htmlMessage}" />
+           </lightning:tab>
+    </lightning:tabset>
+</aura:component>

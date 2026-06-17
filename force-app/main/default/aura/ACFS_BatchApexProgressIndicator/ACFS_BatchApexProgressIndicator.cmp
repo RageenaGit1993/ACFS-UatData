@@ -1,0 +1,24 @@
+<aura:component implements="flexipage:availableForAllPageTypes,lightning:isUrlAddressable" access="global" controller="ACFS_BatchApexController">
+    <lightning:workspaceAPI aura:id="workspace" /> 
+    <aura:handler name="init" value="{!this}" action="{!c.onPageReferenceChange}"/>
+    <aura:attribute name="listOfIds" type="String" default=""/>
+	<aura:attribute name="progress" type="Integer" default="0"/>
+    <aura:attribute name="apexJob" type="AsyncApexJob"/>
+
+    <lightning:card title="Link Vessel Schedule">
+        
+        <aura:if isTrue="{!v.apexJob != null}">
+            
+            <aura:if isTrue="{!v.apexJob.JobItemsProcessed != v.apexJob.TotalJobItems}">
+                Processing {!v.apexJob.JobItemsProcessed} of {!v.apexJob.TotalJobItems}
+            </aura:if>
+            <aura:if isTrue="{!v.apexJob.Status == 'Completed'}">
+                Completed with {!v.apexJob.NumberOfErrors} errors.
+                   <div class="slds-align_absolute-center" style="height:5rem">
+            <lightning:button variant="brand" label="Go To List" title="Execute Batch" onclick="{!c.navigateToList}" />
+        </div>
+            </aura:if>
+            <lightning:progressBar value="{!v.progress}" size="large" variant="circular"/>
+        </aura:if>        
+    </lightning:card>
+</aura:component>

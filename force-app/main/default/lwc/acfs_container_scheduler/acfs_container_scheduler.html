@@ -1,0 +1,34 @@
+<!--
+  @description       : 
+  @author            : TQDev
+  @group             : 
+  @last modified on  : 12-16-2020
+  @last modified by  : TQDev
+  Modifications Log 
+  Ver   Date         Author   Modification
+  1.0   11-25-2020   TQDev   Initial Version
+-->
+<template>
+  <c-acfs_container_location_filter 
+    filter-data={filterData}  
+    onnext={handleNext} 
+    if:true={showLocation}>
+  </c-acfs_container_location_filter>
+  <lightning-layout  >
+    <lightning-layout-item size="12" padding="horizontal-small">
+      <c-acfs_container_table 
+      filter-data={filterData}
+      onback={handleBack} 
+      onrefresh={handleRefresh}
+      if:true={showTable}>
+      </c-acfs_container_table>
+    </lightning-layout-item>
+    <!-- <lightning-layout-item size="3">
+      <c-acfs_container_allocations
+      filter-data={filterData} 
+      if:true={showTable}>
+      </c-acfs_container_allocations>
+    </lightning-layout-item> -->
+    
+  </lightning-layout>
+</template>

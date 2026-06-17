@@ -1,0 +1,124 @@
+<aura:component implements="lightning:availableForFlowScreens,force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction"
+                access="global"
+                controller="ACFS_ContentManagerService">
+    
+    <aura:attribute name="recordId" type="string" />
+    <aura:attribute name="displayParentFiles" type="boolean" default="false"/>
+    <!--aura doInit handler-->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+     <aura:handler event="force:refreshView" action="{!c.doInit}" />
+    
+    <!--aura attributes-->  
+    <aura:attribute name="selectedDocumentId" type="string"/>
+    <aura:attribute name="lstContentDoc" type="List"/>
+    <aura:attribute name="hasModalOpen" type="boolean" default="false"/>
+    
+    <!-- Custom DataTable to Display List Of Available ContentDocuments Start-->
+    <lightning:card title="Documents">
+    <table class="slds-table slds-table_bordered slds-table_fixed-layout slds-table_resizable-cols" role="grid"
+        style="border: 1px solid black;">
+        <thead>
+            <tr class="slds-line-height_reset">
+ 				<th class="slds-text-title_caps" scope="col">
+                    <div class="slds-cell-wrap" title="Document Type">Document Type</div>
+                </th>
+                <th class="slds-text-title_caps" scope="col">
+                    <div class="slds-cell-wrap" title="Container No">Container No</div>
+                </th>	
+                <th class="slds-text-title_caps" scope="col">
+                    <div class="slds-cell-wrap" title="CreatedDate">Created Date</div>
+                </th>
+                <th class="slds-text-title_caps" scope="col">
+                    <div class="slds-cell-wrap" title="Remarks">Remarks</div>
+                </th>
+                <!--<th class="slds-text-title_caps" scope="col">
+                    <div class="slds-cell-wrap" title="Remarks">CC Upload Date</div>
+                </th> -->
+                <th class="slds-text-title_caps" scope="col">
+                    <div class="slds-cell-wrap" title="Remarks">CC Upload Status</div>
+                </th>
+                <th class="slds-text-title_caps" scope="col">
+                    <div class="slds-cell-wrap" title="Remarks">CC Upload Error Message</div>
+                </th>
+                <th class="slds-text-title_caps" scope="col">
+                    <div class="slds-cell-wrap" title="User">User</div>
+                </th>                
+                <th class="slds-text-title_caps" scope="col">
+                    <div class="slds-cell-wrap" title="FileName">File Name</div>
+                </th>
+                <th class="slds-text-title_caps" scope="col">
+                   <div class="slds-cell-wrap" title="FileName">Actions</div>
+                </th>
+
+            </tr>
+        </thead>
+        <tbody>
+         
+            <aura:iteration items="{!v.lstContentDoc}" var="CD">
+                <tr>
+                    <th scope="row">
+                        <div class="slds-cell-wrap" title="{!CD.Document_Type__c}">{!CD.Document_Type__c}</div>
+                    </th>
+                    <th scope="row">
+                        <div class="slds-cell-wrap" title="{!CD.Container_No__c}">{!CD.Container_No__c}</div>
+                    </th>
+                    <th scope="row">
+                        <!-- <div class="slds-truncate" title="{!CD.CreatedDate}">{!CD.CreatedDate}</div> 
+                        <ui:outputDate value="{!CD.CreatedDate}"/>
+                        <lightning:formattedDateTime value="{!CD.CreatedDate}"/>-->
+                        <lightning:formattedDateTime class="slds-cell-wrap" value="{!CD.CreatedDate}" year="2-digit" month="short" day="2-digit" hour="numeric" minute="2-digit"/>
+                    </th>                    
+                    <th scope="row">
+                        <div class="slds-cell-wrap" title="{!CD.Remarks__c}">{!CD.Remarks__c}</div>
+                    </th> 
+                   <!-- <th scope="row">
+                        <div class="slds-cell-wrap" title="{!CD.CC_Uploaded_Date_Time_Text__c}">{!CD.CC_Uploaded_Date_Time_Text__c}</div>
+                    </th> -->
+                    <th scope="row">
+                        <div class="slds-cell-wrap" title="{!CD.CC_Upload_Status__c}">{!CD.CC_Upload_Status__c}</div>
+                    </th> 
+                    <th scope="row">
+                        <div class="slds-cell-wrap" title="{!CD.CC_Upload_Error_Message__c}">{!CD.CC_Upload_Error_Message__c}</div>
+                    </th> 
+                    <th scope="row">
+                        <div class="slds-cell-wrap" title="{!CD.ContentDocument.CreatedBy.Name}">{!CD.ContentDocument.CreatedBy.Name}</div>
+                    </th>                    
+                    <th scope="row">                        
+                        <div class="slds-cell-wrap" title="{!CD.Title}">
+                            <!--store contentDocument Id in data-Id attribute-->
+                            <a onclick="{!c.getSelected}" data-Id="{!CD.ContentDocumentId}">{!CD.Title}</a>
+                        </div>
+                    </th>
+                    <th scope="row">
+                        <lightning:buttonMenu alternativeText="Show menu" menuAlignment="auto" onselect="{!c.handleSelectedAction}" value="{!CD.ContentDocumentId}">
+                            <lightning:menuItem value="Delete" label="Delete" iconName="utility:delete" title="Delete"/>
+                        </lightning:buttonMenu>
+                    </th>
+
+                </tr>  
+            </aura:iteration>
+        </tbody>
+    </table>
+    </lightning:card> 
+    <!-- Custom DataTable to Display List Of Available ContentDocuments End-->  
+    <!--###### FILE PREVIEW MODAL BOX START ######-->
+    <aura:if isTrue="{!v.hasModalOpen}">
+        <section onclick="{!c.closeModel}"
+                 role="dialog"
+                 aria-modal="true"
+                 class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content slds-var-p-around_medium slds-text-align_center"
+                     style="background: transparent;">
+                    <div style="width: 50%; margin: 0 auto; text-align: left">
+                        <!--<lightning:fileCard> to preview file using content document Id -->
+                        <lightning:fileCard fileId="{!v.selectedDocumentId}"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+    <!--###### FILE PREVIEW MODAL BOX END ######-->
+    
+</aura:component>

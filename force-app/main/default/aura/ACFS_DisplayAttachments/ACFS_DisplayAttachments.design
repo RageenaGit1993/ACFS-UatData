@@ -1,0 +1,4 @@
+<design:component>
+	<design:attribute name="displayParentFiles" label="Display Files from Order" />
+	<design:attribute name="recordId" label="Record Id" />
+</design:component>

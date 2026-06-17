@@ -1,0 +1,73 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global"
+                controller="ACFS_TruckLocationController" > 
+    
+    <aura:attribute type="ACFS_TruckLocationController.ACFSAddressWrapper[]" name="listOfAddress"/>
+    <aura:attribute name="selectedDeliveryLocation" type="String" default=""/>
+    <aura:attribute name="selectedContainerId" type="String" default=""/>
+    <aura:attribute name="setIntervalId" type="Integer"/>
+    <aura:attribute name="fieldMap" type="Map"/>
+    
+    <aura:handler name="init" value="{! this }" action="{! c.doInit }"/>  
+    <aura:handler event="aura:locationChange" action="{!c.handleDestroy}"/>
+
+     <aura:attribute name="openModal" type="boolean" default="false"/>    
+    
+       <div class="c-container">
+              <lightning:select aura:id="deliveryPickList" value="{!v.selectedDeliveryLocation}" onchange="{!c.handleDeliveryLocationChange}"                              
+                              label="Delivery Locations">
+                <option value="">--ALL--</option>
+                <aura:iteration items="{!v.fieldMap}" var="i" indexVar="key">
+                    <option text="{!i.value}" value="{!i.key}" />
+                </aura:iteration>
+            </lightning:select>    
+    <lightning:layout horizontalAlign="spread" multipleRows="true">        
+      <aura:iteration items="{!v.listOfAddress}" var="ctn">
+        <lightning:layoutItem size="3" padding="around-small">
+                <div onclick="{!c.handleOpenModal}" data-value="{!ctn.containerId}">
+                    <lightning:card variant="Narrow" title="{!ctn.title}" 
+                                    iconName="utility:truck" >
+                       <c:ACFS_TruckTile containerId="{!ctn.containerId}"/> 
+                        
+                        <p class="slds-p-horizontal_small">
+                            <aura:unescapedHtml value="{!ctn.description}" />
+                        </p>
+                    </lightning:card>                    
+                </div>		
+        </lightning:layoutItem>
+      </aura:iteration>
+    </lightning:layout>
+    </div> 
+    
+  <aura:html tag="style">
+        .slds-modal__container{
+        max-width: 80rem !important;
+        width:80% !important;
+        }
+    </aura:html>
+ <div class="slds-m-around--xx-large">       
+        <aura:if isTrue="{!v.openModal}">
+            <!--Modal Box Start-->
+            <div role="dialog" class="slds-modal slds-fade-in-open ">
+                <div class="slds-modal__container increase-width">
+                    <div class="slds-modal__header">
+                        <button class="slds-button slds-modal__close slds-button--icon-inverse" title="Close" onclick="{!c.handleCloseModal}">
+                            X
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h1 class="slds-text-heading--medium">Route Map</h1>
+                    </div>
+                     
+                    <!--Modal Box Header-->
+                    <div class="slds-modal__content slds-p-around--medium">
+						 <c:ACFS_TruckTile containerId="{!v.selectedContainerId}"/> 
+                    </div>
+                    <!--Modal Box Button-->
+                    <div class="slds-modal__footer">
+                        <button class="slds-button slds-button--brand" onclick="{!c.handleCloseModal}">Close</button>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-backdrop slds-backdrop--open"></div>            
+        </aura:if>          
+    </div>	
+</aura:component>

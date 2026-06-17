@@ -1,0 +1,70 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 12-11-2020
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+  Modifications Log 
+  Ver   Date         Author                               Modification
+  1.0   12-03-2020   ChangeMeIn@UserSettingsUnder.SFDoc   Initial Version
+-->
+<template>
+  
+    <div class="slds-p-bottom_small">
+      <table class="slds-table slds-table_bordered slds-border_left slds-border_right　slds-table_cell-buffer slds-scrollable slds-table_fixed-layout">
+        <thead>  
+           <tr>
+               <th scope="col" colspan="5" class={priorityKey}>  
+                   <div class="slds-truncate" title={priorityKey}><lightning-icon icon-name={priorityIcon} size="x-small" alternative-text="Approved" title="Approved"></lightning-icon>&nbsp;&nbsp;{priorityKey}</div>                          
+               </th>
+           </tr>   
+           <tr class="slds-text-heading_label">  
+             <th class = "table-row-heading">  
+               <div class="slds-truncate" title="Grouping">Grouping</div>  
+             </th> 
+             <th class = "table-row-heading">  
+               <div class="slds-truncate" title="Exception Name">Name</div>  
+             </th>  
+             <th class = "table-row-heading">  
+               <div class="slds-truncate" title="Message">Message</div>  
+             </th>
+             <th class = "table-row-heading">  
+               <div class="slds-truncate" title="Time Away">Time Away</div>  
+             </th> 
+             <th class = "table-row-heading">  
+               <div class="slds-truncate" title="Action">Action</div>  
+             </th>   
+           </tr>
+       </thead>
+       <tbody>
+         <template for:each={tableData} for:item="option">
+             <tr key={option.key}>                    
+               <td colspan="5" >  
+                 <div class="slds-truncate" title="t1">{option.key}</div>  
+               </td>
+             </tr>
+           
+             <template for:each={option.value} for:item="optvalue">               
+                 <tr key={optvalue.index}>
+                   <td>  
+                     <div class="slds-cell-wrap" title=t2> </div>  
+                   </td>
+                   <td>  
+                     <div class="slds-cell-wrap" title=t2>{optvalue.expname}</div>  
+                   </td>
+                   <td>  
+                     <div class="slds-cell-wrap" title=t2><lightning-formatted-rich-text value={optvalue.expmessage}></lightning-formatted-rich-text></div>  
+                   </td> 
+                   <td>  
+                     <div class="slds-cell-wrap" title="t1">{optvalue.timeaway}</div>  
+                   </td>
+                   <td>  
+                     <div class="slds-cell-wrap" title=t2>{optvalue.action}</div>  
+                   </td>                    
+                 </tr>
+             </template>
+         </template>                                    
+       </tbody>
+      </table>
+    </div>
+  </template>

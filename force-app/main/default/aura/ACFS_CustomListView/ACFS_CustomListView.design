@@ -1,0 +1,4 @@
+<design:component>
+		<design:attribute name="objectInfo" label="Object API Name" />
+    	<design:attribute name="whereClause" label="Where Clause" /> 
+</design:component>

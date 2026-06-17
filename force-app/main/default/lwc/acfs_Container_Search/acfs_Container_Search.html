@@ -1,0 +1,78 @@
+<template>
+    <div style="height: 100px;">
+    <lightning-card >
+        <lightning-layout-item>
+            <h1 style="font-size: x-large;font-weight: bold;">
+                <lightning-icon icon-name="standard:drafts" size="large"></lightning-icon>  Document Manager</h1>
+        </lightning-layout-item>       
+        <lightning-layout multiple-rows="true" vertical-align="end">
+            <lightning-layout-item></lightning-layout-item>
+            <lightning-layout-item size="4" padding="around-small">  
+                <lightning-combobox
+                    name="searchFields"
+                    label="Search By"
+                    value={searchField}
+                    placeholder=""
+                    options={searchFields}
+                    class="label-font"
+                    onchange={handleFieldChange} >
+                </lightning-combobox>
+            </br>
+            <template if:true={searchField}>
+                 <!--Input text to Search Account-->
+                <lightning-input type="text" label="Enter TextKey To Search"
+                    value={searchKey} 
+                    class="label-font"
+                    onchange={handelSearchKey}> 
+                </lightning-input>
+            </template>                
+            </lightning-layout-item >
+            <lightning-layout-item size="12" padding="around-small">
+                <template if:true={searchField}>
+                    <!--Search Button-->
+                    <lightning-button label="Search" variant="brand" onclick={SearchContainerHandler}>
+
+                    </lightning-button>
+                </template>                
+            </lightning-layout-item>
+            <lightning-layout-item size="12" padding="around-small">
+                <div style="height: 350px">
+
+                <template if:true={isLoading}>
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                </template>
+                <template if:false={isLoading}>
+                        <!--List Of Account Using data Tabel-->
+                        <lightning-datatable 
+                        key-field="Id" 
+                        data={containers} 
+                        columns ={cols}
+                        selected-rows={preSelected}
+                        onrowselection={handleRowSelection}> 
+                        </lightning-datatable>
+                </template>
+                </div>                
+            </lightning-layout-item>
+        </lightning-layout>
+        
+        <lightning-card>
+            <template if:true={isContainerSelected}>
+                <div  class="slds-box slds-box--small">
+                <lightning-card title="Upload File">
+                <template if:true={toggleSwitch}>
+                    <lightning-flow flow-api-name={flowApiName} flow-input-variables={flowInputVariables} onstatuschange={handleFlowStatusChange}>
+                    </lightning-flow>
+                </template>
+                <template if:false={toggleSwitch}>
+                    <lightning-flow flow-api-name={flowApiName} flow-input-variables={flowInputVariables} onstatuschange={handleFlowStatusChange}>
+                    </lightning-flow>
+                </template> 
+            </lightning-card>
+        </div>
+            </template>
+        </lightning-card>
+
+    
+    </lightning-card>
+</div>
+</template>

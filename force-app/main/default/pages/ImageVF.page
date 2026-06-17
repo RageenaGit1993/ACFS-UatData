@@ -1,0 +1,6 @@
+<apex:page >
+  <!--<apex:image value="{!$Resource.RedCrossNew}"/>
+  <img src="<strong>{!$Resource.RedCrossNew}</strong>"/>
+  <image src="{!URLFOR($Resource.RedCrossNew, 'RedCrossNew.png')}"/>-->
+  <apex:image url="{!$Resource.RedCrossNew}" width="50" height="50"/>
+</apex:page>

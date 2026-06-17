@@ -1,0 +1,49 @@
+<!--
+  @description       : 
+  @author            : TQDev
+  @group             : 
+  @last modified on  : 12-10-2020
+  @last modified by  : TQDev
+  Modifications Log 
+  Ver   Date         Author   Modification
+  1.0   12-01-2020   TQDev   Initial Version
+-->
+<template>
+    <lightning-card>
+        <!-- <lightning-spinner 
+            alternative-text="Loading..." 
+            size="large" 
+            if:true={isLoading}>
+        </lightning-spinner> -->
+        <div class="slds-var-p-around_small">
+            {locationName}
+            <table if:true={timeSlots.length}>
+                <thead>
+                    <th>
+                        TimeSlot
+                    </th>
+                    <th>
+                        Allocations
+                    </th>
+                    <th>
+                        Requested
+                    </th>
+                    <th>
+                        Available
+                    </th>
+                </thead>
+                <tbody>
+                    <template for:each={timeSlots} for:item='ts'>
+                        <tr key={ts.time}>
+                            <td>{ts.time}</td>
+                            <td>{ts.allocated}</td>
+                            <td>{ts.accepted}</td>
+                            <td>{ts.available}</td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+       
+    </lightning-card>
+</template>

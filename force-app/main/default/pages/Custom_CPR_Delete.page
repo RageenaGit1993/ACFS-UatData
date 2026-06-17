@@ -1,0 +1,16 @@
+<apex:page standardController="CPR_Staging__c" recordSetVar="pErrors" 
+        extensions="Delete_CPR_Records_Controller" lightningStylesheets="true"
+        standardstylesheets="false" showHeader="false">
+    
+    <!--<apex:param name="ObjName" value="CPR_Staging__c" assignTo="{!ObjName}"/>-->
+    <apex:form >
+        <apex:pageBlock >
+            <apex:pageMessages />
+            <div id="lightning" />
+            <apex:pageBlockButtons location="bottom">
+                <apex:commandButton value="Cancel" action="{!cancel}" />
+               <apex:commandButton disabled="{!if(validList != true, true, false)}" value="Delete" action="{!delete_now}" />
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

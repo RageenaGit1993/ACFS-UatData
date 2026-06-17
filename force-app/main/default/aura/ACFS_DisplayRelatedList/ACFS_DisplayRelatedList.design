@@ -1,0 +1,10 @@
+<design:component>
+    <design:attribute name="objectInfo" label="Object API Name" />
+    <design:attribute name="fieldSetName" label="Field Set Name" />
+    <design:attribute name="whereClause" label="Where Clause" />    
+ 	<design:attribute name="parentFieldName" label="Parent Field API Name"/>  
+    <design:attribute name="displayPlanning" label="Display Planning Button" />    
+    <design:attribute name="displayCancel" label="Display Cancel Planning Button" />
+    <design:attribute name="displayDownload" label="Display Download Button" />   
+     <design:attribute name="htmlMessage" label="HTML to display" />   
+</design:component>

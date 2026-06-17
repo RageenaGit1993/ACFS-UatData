@@ -1,0 +1,4 @@
+<apex:page standardController="Report_Schedule__c" extensions="SendEmailWithReportAttachment" action="{!updateMe}">
+
+Email will be send with attachment 
+</apex:page>

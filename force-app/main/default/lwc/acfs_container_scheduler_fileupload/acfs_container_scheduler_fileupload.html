@@ -1,0 +1,31 @@
+<!--
+  @description       : 
+  @author            : TQDev
+  @group             : 
+  @last modified on  : 12-01-2020
+  @last modified by  : TQDev
+  Modifications Log 
+  Ver   Date         Author   Modification
+  1.0   11-30-2020   TQDev   Initial Version
+-->
+<template>
+    <input required
+        type="file" 
+        class="file" 
+        id="file1" 
+        onclick={enableShowSaveResult}
+        accept=".csv"
+        if:true={enableUpload}/>
+    <lightning-button name="uploadBtn" 
+        variant="brand" 
+        label="Upload" 
+        onclick={handleFileUpload}
+        if:true={enableUpload}>
+    </lightning-button>
+    <span if:false={enableUpload} >There are {containerCount} containers to schedule</span>&nbsp;&nbsp;
+    <lightning-button name="importBtn" 
+        variant="brand" 
+        if:false={enableUpload} 
+        label="Continue?" onclick={handleImportRecords}>
+        </lightning-button>
+</template>

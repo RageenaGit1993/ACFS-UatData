@@ -1,0 +1,17 @@
+<!--
+  @description       : Exception screen component in container record
+  @author            : TQDev
+  @group             : 
+  @last modified on  : 12-11-2020
+  @last modified by  : TQDev
+  Modifications Log 
+  Ver   Date         Author   Modification
+  1.0   12-04-2020   TQDev   Initial Version
+-->
+<template>
+     
+    <template if:true = {exceptionsByPriorityByGroup.length} for:each={exceptionsByPriorityByGroup} for:item="option">
+            <c-acfs_exception_table key={option.key} priority-key={option.key} table-data={option.value}></c-acfs_exception_table>
+    </template>
+
+</template>

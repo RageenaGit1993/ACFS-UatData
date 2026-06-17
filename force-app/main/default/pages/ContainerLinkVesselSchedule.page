@@ -1,0 +1,3 @@
+<apex:page standardController="ACFS_Container__c" recordSetVar="accs" extensions="ContainerLinkVesselScheduleController" action="{!redirectToLC}">
+<apex:slds />
+</apex:page>

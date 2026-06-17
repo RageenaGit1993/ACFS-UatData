@@ -1,0 +1,22 @@
+<design:component>
+	<design:attribute name="buttonName1" label="Button Label 1" />
+	<design:attribute name="flowId1" label="Flow Id 1" />
+	<design:attribute name="parameters1" label="Flow 1 Parameters" />
+
+    <design:attribute name="buttonName2" label="Button Label 2" />
+	<design:attribute name="flowId2" label="Flow Id 2" />
+	<design:attribute name="parameters2" label="Flow 2 Parameters" />
+
+    <design:attribute name="buttonName3" label="Button Label 3" />
+	<design:attribute name="flowId3" label="Flow Id 3" />
+	<design:attribute name="parameters3" label="Flow 3 Parameters" />
+
+	<design:attribute name="buttonName4" label="Button Label 4" />
+	<design:attribute name="flowId4" label="Flow Id 4" />
+	<design:attribute name="parameters4" label="Flow 4 Parameters" />
+
+	<design:attribute name="buttonName5" label="Button Label 5" />
+	<design:attribute name="flowId5" label="Flow Id 5" />
+	<design:attribute name="parameters5" label="Flow 5 Parameters" />
+    
+</design:component>
